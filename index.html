@@ -7,299 +7,334 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-street: cubic-bezier(0.16, 1, 0.3, 1);
     }
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #09090b;
-      color: #fafaf9;
+      background-color: #080809;
+      color: #f4f4f5;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
     }
-    .font-serif-editorial {
-      font-family: 'Playfair Display', Georgia, serif;
+    .font-display {
+      font-family: 'Syne', sans-serif;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Hero subtle Ken Burns motion */
-    @keyframes slowZoom {
-      0% { transform: scale(1); }
-      100% { transform: scale(1.07); }
+    /* Hero slow editorial zoom */
+    @keyframes heroDrift {
+      0% { transform: scale(1) translateY(0); }
+      100% { transform: scale(1.06) translateY(-1%); }
     }
     .hero-bg-animate {
-      animation: slowZoom 22s var(--ease-editorial) infinite alternate;
+      animation: heroDrift 18s var(--ease-street) infinite alternate;
+    }
+
+    /* Infinite marquee strip */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 26s linear infinite;
     }
 
     /* Scroll reveal animations */
     .reveal {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.85s var(--ease-editorial), transform 0.85s var(--ease-editorial);
+      transform: translateY(32px);
+      transition: opacity 0.75s var(--ease-street), transform 0.75s var(--ease-street);
       will-change: opacity, transform;
     }
     .reveal.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
-    .reveal-delay-1 { transition-delay: 120ms; }
-    .reveal-delay-2 { transition-delay: 240ms; }
-    .reveal-delay-3 { transition-delay: 360ms; }
+    .reveal-delay-1 { transition-delay: 100ms; }
+    .reveal-delay-2 { transition-delay: 200ms; }
+    .reveal-delay-3 { transition-delay: 300ms; }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-bg-animate { animation: none; }
+      .hero-bg-animate, .marquee-track { animation: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
 </head>
-<body class="bg-zinc-950 text-stone-100 antialiased selection:bg-stone-100 selection:text-zinc-950">
+<body class="bg-[#080809] text-zinc-100 antialiased selection:bg-white selection:text-black">
 
-  <!-- Minimal Floating Navigation -->
+  <!-- Minimal Streetwear Navigation -->
   <header id="main-nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-      <button onclick="showView('home')" class="cursor-pointer flex items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-md">
-        <span class="font-serif-editorial text-lg font-medium tracking-[0.18em] text-white sm:text-xl">INTERLUDE</span>
-        <span class="hidden border-l border-white/20 pl-3 text-[10px] uppercase tracking-[0.25em] text-stone-300 sm:inline-block">Batam</span>
+      <button onclick="showView('home')" class="cursor-pointer flex items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+        <span class="font-display text-lg font-extrabold uppercase tracking-tighter text-white sm:text-xl">INTERLUDE</span>
+        <span class="font-mono-tech hidden border-l border-white/20 pl-3 text-[10px] uppercase tracking-widest text-zinc-400 sm:inline-block">BTH // 04</span>
       </button>
 
-      <nav class="flex items-center gap-5 sm:gap-8 text-xs font-medium tracking-[0.14em] uppercase">
-        <button onclick="showView('home')" id="nav-home-link" class="cursor-pointer text-white transition hover:text-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">
+      <nav class="font-mono-tech flex items-center gap-5 sm:gap-7 text-[11px] uppercase tracking-widest">
+        <button onclick="showView('home')" id="nav-home-link" class="cursor-pointer text-white transition hover:text-zinc-300">
           Home
         </button>
-        <button onclick="showView('catalog')" id="nav-catalog-link" class="cursor-pointer flex items-center gap-2 text-stone-300 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500">
-          <span>Catalog</span>
-          <span id="nav-stock-count" class="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[10px] tracking-normal text-stone-200 backdrop-blur-sm">6</span>
+        <button onclick="showView('catalog')" id="nav-catalog-link" class="cursor-pointer flex items-center gap-2 text-zinc-400 transition hover:text-white">
+          <span>Stock</span>
+          <span id="nav-stock-count" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-white">6</span>
         </button>
-        <a href="#visit-store" onclick="showView('home')" class="hidden sm:inline-block text-stone-300 transition hover:text-white">
-          Visit
+        <a href="#visit-store" onclick="showView('home')" class="hidden sm:inline-block text-zinc-400 transition hover:text-white">
+          Store
         </a>
       </nav>
     </div>
   </header>
 
-  <!-- ==================== EDITORIAL HOME VIEW ==================== -->
+  <!-- ==================== CURATED STREETWEAR HOME ==================== -->
   <div id="view-home">
 
-    <!-- 1. FULL-BLEED HERO SECTION -->
+    <!-- 1. FULL-BLEED STREETWEAR HERO -->
     <section class="relative flex min-h-screen w-full items-center justify-center overflow-hidden">
-      <!-- Full-screen moody streetwear background -->
+      <!-- Replace src with your Google Maps storefront / rack photo -->
       <div class="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1920&q=85"
-          alt="Curated streetwear editorial backdrop"
-          class="hero-bg-animate h-full w-full object-cover object-center opacity-55"
+          alt="Interlude Batam curated streetwear"
+          class="hero-bg-animate h-full w-full object-cover object-center opacity-50 grayscale contrast-125"
         />
-        <!-- Editorial dark vignette -->
-        <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/75 via-zinc-950/45 to-zinc-950"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/40 to-[#080809]"></div>
       </div>
 
-      <!-- Centered Editorial Copy -->
-      <div class="relative z-10 mx-auto max-w-3xl px-6 text-center">
-        <div class="reveal is-visible inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-black/35 px-4 py-1.5 backdrop-blur-md">
+      <!-- Centerpiece Streetwear Typography -->
+      <div class="relative z-10 mx-auto max-w-4xl px-5 text-center">
+        <div class="reveal is-visible inline-flex items-center gap-2.5 border border-white/20 bg-black/50 px-3.5 py-1.5 backdrop-blur-md">
           <span id="open-status-dot" class="h-1.5 w-1.5 rounded-full bg-zinc-400"></span>
-          <span id="open-status-text" class="text-[10px] font-medium uppercase tracking-[0.24em] text-stone-200">Batam • Top Tier Mirror</span>
+          <span id="open-status-text" class="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-zinc-200">BATAM • TOP TIER MIRROR</span>
         </div>
 
-        <h1 class="reveal reveal-delay-1 is-visible font-serif-editorial mt-7 text-4xl font-normal leading-[1.12] tracking-tight text-white sm:text-6xl md:text-7xl">
-          Curated Streetwear,<br />
-          <span class="italic text-stone-300">Elevated in Batam.</span>
+        <h1 class="reveal reveal-delay-1 is-visible font-display mt-6 text-5xl font-extrabold uppercase leading-[0.95] tracking-tighter text-white sm:text-7xl md:text-8xl">
+          CURATED<br />
+          <span class="text-zinc-400">STREETWEAR.</span>
         </h1>
 
-        <p class="reveal reveal-delay-2 is-visible mx-auto mt-6 max-w-md text-sm font-light leading-relaxed text-stone-300 sm:text-base">
-          Top-tier mirror pieces, ready in-store every day. Live stock synced directly from our Telegram drops.
+        <p class="reveal reveal-delay-2 is-visible font-mono-tech mx-auto mt-5 max-w-lg text-[11px] uppercase tracking-[0.18em] text-zinc-300 sm:text-xs">
+          Property of Easy Cop • Ready Stock in Batam • Live Telegram Drops
         </p>
 
-        <div class="reveal reveal-delay-3 is-visible mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+        <div class="reveal reveal-delay-3 is-visible mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <button
             onclick="showView('catalog')"
-            class="cursor-pointer group inline-flex min-h-[44px] items-center justify-center gap-3 rounded-full bg-stone-100 px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-950 transition duration-300 hover:bg-amber-500 hover:text-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            class="cursor-pointer group inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-3 bg-white px-8 py-3.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-black transition hover:bg-zinc-200"
           >
-            <span>Explore Ready Stock</span>
-            <svg class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            <span>Browse Ready Stock</span>
+            <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
           </button>
 
           <a
             href="https://t.me/interludebatam"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-stone-200 backdrop-blur-md transition duration-300 hover:border-white/40 hover:bg-white/10"
+            class="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 border border-white/25 bg-black/40 px-7 py-3.5 font-mono-tech text-xs uppercase tracking-[0.18em] text-white backdrop-blur-md transition hover:border-white hover:bg-white/10"
           >
-            <span>Telegram Drops</span>
+            <span>Telegram Channel ↗</span>
           </a>
         </div>
       </div>
 
-      <!-- Scroll Down Indicator -->
-      <a href="#editorial-story" aria-label="Scroll down" class="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-stone-400 transition hover:text-white">
-        <span>Scroll</span>
-        <span class="h-8 w-px bg-gradient-to-b from-stone-400 to-transparent"></span>
-      </a>
+      <!-- Bottom Corner Coordinates & Scroll -->
+      <div class="font-mono-tech absolute bottom-6 inset-x-6 z-10 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+        <span class="hidden sm:inline">1.1301° N, 104.0529° E // BATAM</span>
+        <a href="#editorial-story" class="mx-auto sm:mx-0 flex items-center gap-2 text-zinc-300 hover:text-white transition">
+          <span>Scroll Down</span>
+          <span>↓</span>
+        </a>
+        <span class="hidden sm:inline">STORE 4.0</span>
+      </div>
     </section>
 
-    <!-- 2. EDITORIAL STORY / BOUTIQUE PHILOSOPHY -->
-    <section id="editorial-story" class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+    <!-- MARQUEE TICKER -->
+    <div class="overflow-hidden border-y border-white/10 bg-zinc-950 py-3">
+      <div class="marquee-track font-mono-tech text-[11px] uppercase tracking-[0.25em] text-zinc-400">
+        <span class="mx-6">INTERLUDE BTH</span> •
+        <span class="mx-6 text-white">TOP TIER MIRROR</span> •
+        <span class="mx-6">READY STOCK BATAM</span> •
+        <span class="mx-6">MITRA RAYA 2</span> •
+        <span class="mx-6 text-white">NO PRE-ORDER</span> •
+        <span class="mx-6">LIVE TELEGRAM SYNC</span> •
+        <span class="mx-6">INTERLUDE BTH</span> •
+        <span class="mx-6 text-white">TOP TIER MIRROR</span> •
+        <span class="mx-6">READY STOCK BATAM</span> •
+        <span class="mx-6">MITRA RAYA 2</span> •
+        <span class="mx-6 text-white">NO PRE-ORDER</span> •
+        <span class="mx-6">LIVE TELEGRAM SYNC</span> •
+      </div>
+    </div>
+
+    <!-- 2. BOUTIQUE STORY / IN-STORE EXPERIENCE -->
+    <section id="editorial-story" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
         <div class="reveal lg:col-span-6">
-          <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-zinc-900">
+          <!-- Replace src with a cropped Google Maps interior rack photo -->
+          <div class="relative aspect-[4/5] overflow-hidden border border-white/15 bg-zinc-900">
             <img
               src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80"
-              alt="Interlude BTH curated rack"
+              alt="Interlude Batam rack curation"
               loading="lazy"
-              class="h-full w-full object-cover transition duration-700 hover:scale-105"
+              class="h-full w-full object-cover contrast-110 transition duration-700 hover:scale-105"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/60 via-transparent to-transparent"></div>
-            <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-stone-300">
-              <span>Store 4.0 • Batam</span>
-              <span>Open Daily</span>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+            <div class="font-mono-tech absolute bottom-4 left-4 right-4 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-zinc-300">
+              <span>[01] IN-STORE CURATION</span>
+              <span>BATAM KOTA</span>
             </div>
           </div>
         </div>
 
         <div class="reveal reveal-delay-1 lg:col-span-6">
-          <p class="text-[11px] font-medium uppercase tracking-[0.26em] text-amber-500">The Standard</p>
-          <h2 class="font-serif-editorial mt-4 text-3xl font-normal leading-snug text-white sm:text-5xl">
-            No pre-order waiting.<br />
-            <span class="italic text-stone-400">See it, feel it, wear it today.</span>
+          <span class="font-mono-tech text-[11px] uppercase tracking-[0.25em] text-zinc-500">// 01. THE CONCEPT</span>
+          <h2 class="font-display mt-3 text-3xl font-bold uppercase leading-[1.05] tracking-tight text-white sm:text-5xl">
+            Hand-Picked Pieces.<br />
+            <span class="text-zinc-500">Zero Guessing.</span>
           </h2>
-          <p class="mt-6 max-w-lg text-sm font-light leading-7 text-stone-300 sm:text-base">
-            Every piece at Interlude BTH is hand-picked for fabric weight, stitching accuracy, and silhouette. Walk into our Batam store to inspect the quality firsthand—or reserve your size online before it sells out.
+          <p class="mt-5 max-w-lg text-sm leading-7 text-zinc-400 sm:text-base">
+            Forget waiting weeks on pre-orders or gambling on low-grade batches. Every hoodie, tee, and sneaker at Interlude BTH is curated in-store—heavyweight cotton, crisp prints, ready to try on today.
           </p>
 
-          <div class="mt-10 grid grid-cols-2 gap-6 border-t border-white/10 pt-8">
-            <div>
-              <span class="font-serif-editorial block text-2xl text-white sm:text-3xl">100%</span>
-              <span class="mt-1 block text-xs uppercase tracking-[0.16em] text-stone-400">Ready Stock Batam</span>
+          <div class="mt-8 grid grid-cols-2 gap-4 border-t border-white/10 pt-7">
+            <div class="border border-white/10 bg-zinc-900/40 p-4">
+              <span class="font-display block text-2xl font-bold text-white">READY</span>
+              <span class="font-mono-tech mt-1 block text-[10px] uppercase tracking-widest text-zinc-400">Walk-in Batam Stock</span>
             </div>
-            <div>
-              <span class="font-serif-editorial block text-2xl text-white sm:text-3xl">Live</span>
-              <span class="mt-1 block text-xs uppercase tracking-[0.16em] text-stone-400">Telegram Synced</span>
+            <div class="border border-white/10 bg-zinc-900/40 p-4">
+              <span class="font-display block text-2xl font-bold text-white">DAILY</span>
+              <span class="font-mono-tech mt-1 block text-[10px] uppercase tracking-widest text-zinc-400">Live Telegram Updates</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. SELECTED DROPS (EDITORIAL LOOKBOOK PREVIEW) -->
-    <section class="border-y border-white/10 bg-zinc-900/30 py-24 sm:py-28">
+    <!-- 3. SELECTED DROPS (STREETWEAR LOOKBOOK) -->
+    <section class="border-y border-white/10 bg-zinc-950 py-20 sm:py-28">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
         <div class="reveal flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p class="text-[11px] font-medium uppercase tracking-[0.26em] text-amber-500">Latest Arrivals</p>
-            <h2 class="font-serif-editorial mt-3 text-3xl font-normal text-white sm:text-4xl">Selected Drops</h2>
+            <span class="font-mono-tech text-[11px] uppercase tracking-[0.25em] text-zinc-500">// 02. LATEST DROPS</span>
+            <h2 class="font-display mt-2 text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">Fresh On The Rack</h2>
           </div>
           <button
             onclick="showView('catalog')"
-            class="cursor-pointer group inline-flex items-center gap-2 border-b border-white/30 pb-1 text-xs font-medium uppercase tracking-[0.2em] text-stone-200 transition hover:border-amber-500 hover:text-amber-400"
+            class="cursor-pointer group inline-flex items-center gap-2 border border-white/25 px-5 py-2.5 font-mono-tech text-[11px] uppercase tracking-[0.2em] text-white transition hover:bg-white hover:text-black"
           >
-            <span>View Full Catalog</span>
-            <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            <span>Open Full Stock</span>
+            <span class="transition-transform group-hover:translate-x-1">→</span>
           </button>
         </div>
 
-        <div id="home-lookbook-grid" class="mt-12 grid gap-6 sm:grid-cols-3">
-          <!-- Populated dynamically from Telegram or Editorial Fallback -->
+        <div id="home-lookbook-grid" class="mt-10 grid gap-5 sm:grid-cols-3">
+          <!-- Populated from Telegram or Fallback -->
         </div>
       </div>
     </section>
 
-    <!-- 4. VISIT & CONNECT (REPLACES LINKTREE CLEANLY) -->
-    <section id="visit-store" class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
-      <div class="reveal rounded-3xl border border-white/10 bg-gradient-to-br from-zinc-900/80 to-zinc-950 p-7 sm:p-12">
+    <!-- 4. STORE LOCATION & LINKS (LINKTREE REPLACEMENT) -->
+    <section id="visit-store" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+      <div class="reveal border border-white/15 bg-zinc-900/30 p-6 sm:p-10">
         <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div class="lg:col-span-7">
-            <p class="text-[11px] font-medium uppercase tracking-[0.26em] text-amber-500">Visit The Store</p>
-            <h2 class="font-serif-editorial mt-3 text-3xl font-normal text-white sm:text-5xl">
-              Batam, Indonesia.
+            <span class="font-mono-tech text-[11px] uppercase tracking-[0.25em] text-zinc-500">// 03. FLAGSHIP STORE</span>
+            <h2 class="font-display mt-2 text-3xl font-bold uppercase tracking-tight text-white sm:text-5xl">
+              Visit Interlude BTH
             </h2>
-            <p class="mt-4 max-w-md text-sm font-light leading-relaxed text-stone-300">
-              Open everyday for walk-in fittings and instant local delivery. Follow our Telegram channel for real-time restock alerts.
+            <p class="mt-3 max-w-md text-sm leading-relaxed text-zinc-400">
+              Jl. Mitra Raya 2 No. 7 Blok D, Teluk Tering, Batam Kota, Kepulauan Riau.
             </p>
 
-            <div class="mt-8 grid gap-4 text-xs text-stone-300 sm:grid-cols-2">
-              <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
-                <span class="block text-[10px] uppercase tracking-[0.2em] text-stone-500">Weekdays</span>
-                <p class="mt-1.5 text-sm font-medium text-white">13.30 – 21.00 WIB</p>
+            <div class="mt-7 grid gap-3 sm:grid-cols-2">
+              <div class="border border-white/10 bg-black/50 p-4">
+                <span class="font-mono-tech block text-[10px] uppercase tracking-[0.2em] text-zinc-500">Weekdays</span>
+                <p class="mt-1 text-sm font-semibold text-white">13.30 – 21.00 WIB</p>
               </div>
-              <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
-                <span class="block text-[10px] uppercase tracking-[0.2em] text-stone-500">Weekend</span>
-                <p class="mt-1.5 text-sm font-medium text-white">11.00 – 21.00 WIB</p>
+              <div class="border border-white/10 bg-black/50 p-4">
+                <span class="font-mono-tech block text-[10px] uppercase tracking-[0.2em] text-zinc-500">Weekend</span>
+                <p class="mt-1 text-sm font-semibold text-white">11.00 – 21.00 WIB</p>
               </div>
             </div>
           </div>
 
-          <div class="flex flex-col gap-3 lg:col-span-5">
+          <div class="font-mono-tech flex flex-col gap-2.5 text-xs uppercase tracking-[0.16em] lg:col-span-5">
             <a
               id="home-wa-link"
               href="https://wa.me/6281234567890"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex min-h-[48px] items-center justify-between rounded-2xl bg-stone-100 px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-950 transition hover:bg-amber-500"
+              class="flex min-h-[48px] items-center justify-between bg-white px-5 py-3.5 font-semibold text-black transition hover:bg-zinc-200"
             >
-              <span>Order via WhatsApp</span>
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              <span>WhatsApp Admin</span>
+              <span>→</span>
             </a>
             <a
               href="https://t.me/interludebatam"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex min-h-[48px] items-center justify-between rounded-2xl border border-white/15 bg-white/5 px-6 py-4 text-xs font-medium uppercase tracking-[0.18em] text-white transition hover:border-white/30 hover:bg-white/10"
+              class="flex min-h-[48px] items-center justify-between border border-white/15 bg-black/40 px-5 py-3.5 text-white transition hover:border-white"
             >
-              <span>Telegram Stock Channel</span>
-              <span class="text-stone-400">↗</span>
+              <span>Telegram (@interludebatam)</span>
+              <span>↗</span>
             </a>
             <a
               href="https://instagram.com/interlude.bth"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex min-h-[48px] items-center justify-between rounded-2xl border border-white/15 bg-white/5 px-6 py-4 text-xs font-medium uppercase tracking-[0.18em] text-white transition hover:border-white/30 hover:bg-white/10"
+              class="flex min-h-[48px] items-center justify-between border border-white/15 bg-black/40 px-5 py-3.5 text-white transition hover:border-white"
             >
               <span>Instagram (@interlude.bth)</span>
-              <span class="text-stone-400">↗</span>
+              <span>↗</span>
             </a>
             <a
-              href="https://maps.google.com/?q=Batam+Indonesia"
+              href="https://maps.google.com/?q=Jl.+Mitra+Raya+2+No.+7+Batam"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex min-h-[48px] items-center justify-between rounded-2xl border border-white/15 bg-white/5 px-6 py-4 text-xs font-medium uppercase tracking-[0.18em] text-white transition hover:border-white/30 hover:bg-white/10"
+              class="flex min-h-[48px] items-center justify-between border border-white/15 bg-black/40 px-5 py-3.5 text-white transition hover:border-white"
             >
-              <span>Google Maps Directions</span>
-              <span class="text-stone-400">↗</span>
+              <span>Google Maps</span>
+              <span>↗</span>
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <footer class="border-t border-white/10 py-8 text-center text-[11px] uppercase tracking-[0.2em] text-stone-500">
-      <p>INTERLUDE BTH • Concept Preview</p>
+    <footer class="font-mono-tech border-t border-white/10 py-8 text-center text-[10px] uppercase tracking-[0.25em] text-zinc-600">
+      <p>INTERLUDE BTH • PROPERTY OF EASY COP • CONCEPT PREVIEW</p>
     </footer>
   </div>
 
-  <!-- ==================== CATALOG VIEW (ON-DEMAND) ==================== -->
+  <!-- ==================== READY STOCK CATALOG VIEW ==================== -->
   <main id="view-catalog" class="hidden mx-auto max-w-5xl px-4 pb-24 pt-24 sm:px-8">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p class="text-[11px] font-medium uppercase tracking-[0.24em] text-amber-500">Live Inventory</p>
-        <h1 class="font-serif-editorial mt-1 text-3xl font-normal text-white sm:text-4xl">Ready Stock</h1>
+        <span class="font-mono-tech text-[11px] uppercase tracking-[0.25em] text-zinc-500">// LIVE INVENTORY</span>
+        <h1 class="font-display mt-1 text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">Ready Stock</h1>
       </div>
-      <div class="flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/80 px-3.5 py-1.5 text-[11px] text-stone-300">
+      <div class="font-mono-tech flex items-center gap-2 border border-white/15 bg-zinc-900/80 px-3.5 py-1.5 text-[11px] text-zinc-300">
         <span id="sync-dot-cat" class="h-2 w-2 rounded-full bg-sky-400 animate-pulse"></span>
         <span id="sync-label-cat">Syncing @interludebatam...</span>
       </div>
     </div>
 
-    <!-- Search & Filters -->
     <section class="mt-6 space-y-3">
       <div class="relative">
-        <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
         <input
           id="search-input"
           type="text"
-          placeholder="Cari item (Supreme, Bape, Hoodie, Footwear)..."
-          class="w-full rounded-xl border border-white/10 bg-zinc-900/70 py-3 pl-10 pr-4 text-sm text-white placeholder-stone-500 outline-none transition focus:border-amber-500/60"
+          placeholder="Search item (Supreme, Chrome Hearts, Essentials, Dunk)..."
+          class="w-full border border-white/15 bg-zinc-900/70 py-3 pl-10 pr-4 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-white"
         />
       </div>
 
@@ -307,23 +342,23 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div id="size-filters" class="no-scrollbar flex items-center gap-1.5 overflow-x-auto"></div>
-        <label class="flex cursor-pointer items-center gap-2 text-xs text-stone-400 select-none">
-          <input id="hide-sold-toggle" type="checkbox" class="h-4 w-4 rounded border-zinc-700 bg-zinc-900 accent-amber-500" checked />
+        <label class="font-mono-tech flex cursor-pointer items-center gap-2 text-[11px] uppercase tracking-wider text-zinc-400 select-none">
+          <input id="hide-sold-toggle" type="checkbox" class="h-4 w-4 border-zinc-700 bg-zinc-900 accent-white" checked />
           <span>Ready Only</span>
         </label>
       </div>
     </section>
 
-    <div class="mt-5 flex items-center justify-between text-xs text-stone-500">
+    <div class="font-mono-tech mt-5 flex items-center justify-between text-[11px] uppercase tracking-wider text-zinc-500">
       <span id="result-count">Showing 0 items</span>
-      <span>Select size → Order via WhatsApp</span>
+      <span>Tap size → Order WA</span>
     </div>
 
     <section id="product-grid" class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3"></section>
 
-    <div id="empty-state" class="hidden mt-6 rounded-2xl border border-dashed border-white/15 py-14 text-center">
-      <p class="text-sm font-medium text-stone-300">Item tidak ditemukan</p>
-      <button id="reset-filters-btn" class="cursor-pointer mt-4 rounded-full bg-stone-100 px-5 py-2 text-xs font-semibold text-zinc-950 hover:bg-amber-500">
+    <div id="empty-state" class="hidden mt-6 border border-dashed border-white/15 py-14 text-center">
+      <p class="text-sm font-medium text-zinc-300">Item tidak ditemukan</p>
+      <button id="reset-filters-btn" class="cursor-pointer mt-4 bg-white px-5 py-2 font-mono-tech text-xs font-semibold uppercase tracking-wider text-black hover:bg-zinc-200">
         Reset Filter
       </button>
     </div>
@@ -418,17 +453,15 @@
     }
     syncSelectedSizes();
 
-    // Navbar background blur on scroll
     window.addEventListener("scroll", () => {
       const nav = document.getElementById("main-nav");
       if (window.scrollY > 40 || state.view === "catalog") {
-        nav.classList.add("bg-zinc-950/85", "backdrop-blur-md", "border-b", "border-white/10");
+        nav.classList.add("bg-[#080809]/90", "backdrop-blur-md", "border-b", "border-white/10");
       } else {
-        nav.classList.remove("bg-zinc-950/85", "backdrop-blur-md", "border-b", "border-white/10");
+        nav.classList.remove("bg-[#080809]/90", "backdrop-blur-md", "border-b", "border-white/10");
       }
     });
 
-    // Scroll reveal observer
     const observer = new IntersectionObserver(
       entries => {
         entries.forEach(entry => {
@@ -453,15 +486,15 @@
       if (view === "home") {
         homeEl.classList.remove("hidden");
         catEl.classList.add("hidden");
-        homeLink.className = "cursor-pointer text-white transition hover:text-amber-400";
-        catLink.className = "cursor-pointer flex items-center gap-2 text-stone-300 transition hover:text-white";
-        if (window.scrollY <= 40) nav.classList.remove("bg-zinc-950/85", "backdrop-blur-md", "border-b", "border-white/10");
+        homeLink.className = "cursor-pointer text-white transition";
+        catLink.className = "cursor-pointer flex items-center gap-2 text-zinc-400 transition hover:text-white";
+        if (window.scrollY <= 40) nav.classList.remove("bg-[#080809]/90", "backdrop-blur-md", "border-b", "border-white/10");
       } else {
         homeEl.classList.add("hidden");
         catEl.classList.remove("hidden");
-        homeLink.className = "cursor-pointer text-stone-400 transition hover:text-white";
+        homeLink.className = "cursor-pointer text-zinc-400 transition hover:text-white";
         catLink.className = "cursor-pointer flex items-center gap-2 text-white transition";
-        nav.classList.add("bg-zinc-950/85", "backdrop-blur-md", "border-b", "border-white/10");
+        nav.classList.add("bg-[#080809]/90", "backdrop-blur-md", "border-b", "border-white/10");
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -479,10 +512,10 @@
 
       if (isOpen) {
         dot.className = "h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse";
-        text.textContent = "Batam Store • Open Now";
+        text.textContent = "BATAM STORE • OPEN NOW";
       } else {
-        dot.className = "h-1.5 w-1.5 rounded-full bg-amber-500";
-        text.textContent = "Batam • Top Tier Mirror";
+        dot.className = "h-1.5 w-1.5 rounded-full bg-zinc-400";
+        text.textContent = "BATAM • TOP TIER MIRROR";
       }
     }
 
@@ -490,19 +523,19 @@
       const grid = document.getElementById("home-lookbook-grid");
       const items = PRODUCTS.filter(p => p.status !== "SOLD").slice(0, 3);
 
-      grid.innerHTML = items.map((p, idx) => `
-        <article onclick="showView('catalog')" class="cursor-pointer group">
-          <div class="relative aspect-[3/4] overflow-hidden rounded-2xl bg-zinc-900">
+      grid.innerHTML = items.map(p => `
+        <article onclick="showView('catalog')" class="cursor-pointer group border border-white/10 bg-zinc-900/30">
+          <div class="relative aspect-[3/4] overflow-hidden bg-zinc-900">
             ${
               p.image
                 ? `<img src="${p.image}" alt="${p.name.replace(/"/g, "&quot;")}" loading="lazy" referrerpolicy="no-referrer" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />`
-                : `<div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-800 to-zinc-950 text-xs uppercase tracking-widest text-stone-500">${p.category}</div>`
+                : `<div class="font-mono-tech flex h-full w-full items-center justify-center bg-zinc-900 text-xs uppercase tracking-widest text-zinc-600">${p.category}</div>`
             }
-            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent opacity-80 transition group-hover:opacity-90"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
             <div class="absolute bottom-4 left-4 right-4">
-              <span class="text-[10px] uppercase tracking-[0.2em] text-amber-400">${p.category}</span>
-              <h3 class="mt-1 line-clamp-1 font-serif-editorial text-lg text-white">${p.name}</h3>
-              <p class="mt-0.5 text-xs font-medium text-stone-300">${p.price}</p>
+              <span class="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-zinc-400">${p.category}</span>
+              <h3 class="mt-1 line-clamp-1 font-display text-base font-bold uppercase tracking-tight text-white">${p.name}</h3>
+              <p class="font-mono-tech mt-1 text-xs text-zinc-300">${p.price}</p>
             </div>
           </div>
         </article>
@@ -522,21 +555,21 @@
     function renderFilters() {
       document.getElementById("category-filters").innerHTML = CATEGORIES.map(cat => {
         const active = state.category === cat;
-        return `<button onclick="setCategory('${cat}')" class="cursor-pointer shrink-0 rounded-full px-4 py-1.5 text-xs font-medium transition ${
+        return `<button onclick="setCategory('${cat}')" class="cursor-pointer font-mono-tech shrink-0 px-3.5 py-1.5 text-[11px] uppercase tracking-wider transition ${
           active
-            ? "bg-stone-100 text-zinc-950"
-            : "border border-white/10 bg-zinc-900/60 text-stone-400 hover:border-white/25 hover:text-white"
+            ? "bg-white text-black font-semibold"
+            : "border border-white/15 bg-zinc-900/60 text-zinc-400 hover:border-white/40 hover:text-white"
         }">${cat}</button>`;
       }).join("");
 
       document.getElementById("size-filters").innerHTML =
-        `<span class="mr-1 text-[11px] text-stone-500">Size:</span>` +
+        `<span class="font-mono-tech mr-1 text-[10px] uppercase text-zinc-500">Size:</span>` +
         SIZES.map(sz => {
           const active = state.size === sz;
-          return `<button onclick="setSizeFilter('${sz}')" class="cursor-pointer shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
+          return `<button onclick="setSizeFilter('${sz}')" class="cursor-pointer font-mono-tech shrink-0 px-2.5 py-1 text-[11px] transition ${
             active
-              ? "bg-amber-500 text-zinc-950"
-              : "border border-white/10 bg-zinc-900/60 text-stone-400 hover:text-white"
+              ? "bg-white text-black font-semibold"
+              : "border border-white/15 bg-zinc-900/60 text-zinc-400 hover:text-white"
           }">${sz}</button>`;
         }).join("");
     }
@@ -577,34 +610,34 @@
         const chosenSize = state.selectedSizes[p.id];
 
         return `
-          <article class="flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/50 transition hover:border-white/25 ${isSold ? "opacity-55" : ""}">
+          <article class="flex flex-col justify-between border border-white/15 bg-zinc-900/40 transition hover:border-white/35 ${isSold ? "opacity-55" : ""}">
             <div class="relative aspect-square w-full overflow-hidden bg-zinc-900">
               ${
                 p.image
                   ? `<img src="${p.image}" alt="${p.name.replace(/"/g, "&quot;")}" loading="lazy" referrerpolicy="no-referrer" class="h-full w-full object-cover transition duration-500 hover:scale-105" />`
-                  : `<div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-800 to-zinc-950 text-[10px] uppercase tracking-widest text-stone-500">${p.category}</div>`
+                  : `<div class="font-mono-tech flex h-full w-full items-center justify-center bg-zinc-900 text-[10px] uppercase tracking-widest text-zinc-600">${p.category}</div>`
               }
               <div class="absolute inset-x-0 top-0 flex items-start justify-between p-2.5">
-                <span class="rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider backdrop-blur-md ${
+                <span class="font-mono-tech border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider backdrop-blur-md ${
                   isSold
-                    ? "border-zinc-700 bg-black/60 text-zinc-400"
+                    ? "border-zinc-700 bg-black/70 text-zinc-400"
                     : isSale
-                    ? "border-amber-500/40 bg-amber-500/20 text-amber-300"
-                    : "border-white/20 bg-black/50 text-stone-200"
+                    ? "border-amber-400/50 bg-black/70 text-amber-300"
+                    : "border-white/25 bg-black/60 text-white"
                 }">${p.status}</span>
-                ${p.postUrl ? `<a href="${p.postUrl}" target="_blank" rel="noopener noreferrer" class="rounded-full bg-black/60 px-2 py-0.5 text-[9px] text-sky-300 backdrop-blur-md hover:bg-black">Telegram ↗</a>` : ""}
+                ${p.postUrl ? `<a href="${p.postUrl}" target="_blank" rel="noopener noreferrer" class="font-mono-tech bg-black/70 px-2 py-0.5 text-[9px] text-sky-300 backdrop-blur-md hover:bg-black">TG ↗</a>` : ""}
               </div>
             </div>
 
             <div class="flex flex-1 flex-col justify-between p-3.5">
               <div>
-                <h3 class="line-clamp-2 text-xs font-medium leading-snug text-stone-100">${p.name}</h3>
-                <p class="mt-1 text-sm font-semibold text-white">${p.price}</p>
+                <h3 class="line-clamp-2 text-xs font-semibold leading-snug text-zinc-100">${p.name}</h3>
+                <p class="font-mono-tech mt-1 text-sm font-semibold text-white">${p.price}</p>
                 <div class="mt-2.5 flex flex-wrap gap-1">
                   ${p.sizes.map(sz => {
                     const active = chosenSize === sz && !isSold;
-                    return `<button type="button" ${isSold ? "disabled" : ""} onclick="selectProductSize('${p.id}', '${sz}')" class="cursor-pointer rounded px-2 py-0.5 text-[10px] font-medium transition ${
-                      active ? "bg-stone-100 text-zinc-950" : "border border-white/10 bg-black/40 text-stone-400 hover:border-white/30"
+                    return `<button type="button" ${isSold ? "disabled" : ""} onclick="selectProductSize('${p.id}', '${sz}')" class="cursor-pointer font-mono-tech px-2 py-0.5 text-[10px] transition ${
+                      active ? "bg-white text-black font-semibold" : "border border-white/15 bg-black/40 text-zinc-400 hover:border-white/40"
                     }">${sz}</button>`;
                   }).join("")}
                 </div>
@@ -613,8 +646,8 @@
               <div class="mt-3.5">
                 ${
                   isSold
-                    ? `<button disabled class="w-full rounded-xl bg-zinc-800 py-2.5 text-[11px] font-medium text-zinc-500">Sold Out</button>`
-                    : `<a href="${buildWhatsAppLink(p)}" target="_blank" rel="noopener noreferrer" class="flex min-h-[40px] w-full items-center justify-center rounded-xl bg-stone-100 px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-950 transition hover:bg-amber-500">Order via WA</a>`
+                    ? `<button disabled class="font-mono-tech w-full bg-zinc-800 py-2.5 text-[11px] uppercase tracking-wider text-zinc-500">Sold Out</button>`
+                    : `<a href="${buildWhatsAppLink(p)}" target="_blank" rel="noopener noreferrer" class="font-mono-tech flex min-h-[40px] w-full items-center justify-center bg-white px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-black transition hover:bg-zinc-200">Order via WA</a>`
                 }
               </div>
             </div>
