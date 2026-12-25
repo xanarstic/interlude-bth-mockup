@@ -83,9 +83,9 @@
           <span>Stock</span>
           <span id="nav-stock-count" class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-white">6</span>
         </button>
-        <a href="#visit-store" onclick="showView('home')" class="hidden sm:inline-block text-zinc-400 transition hover:text-white">
+        <button onclick="showView('home', '#visit-store')" class="cursor-pointer hidden sm:inline-block text-zinc-400 transition hover:text-white">
           Store
-        </a>
+        </button>
       </nav>
     </div>
   </header>
@@ -172,14 +172,17 @@
     <section id="editorial-story" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
       <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
         <div class="reveal lg:col-span-6">
-          <div class="relative aspect-[4/5] overflow-hidden border border-white/15 bg-zinc-900">
+          <div onclick="openLightbox('assets/interior-racks.jpg', 'In-Store Curation — Mitra Raya 2')" class="cursor-pointer group relative aspect-[4/5] overflow-hidden border border-white/15 bg-zinc-900">
             <img
               src="assets/interior-racks.jpg"
               alt="Interlude Batam curated racks and sneaker display"
               loading="lazy"
-              class="h-full w-full object-cover object-center contrast-105 transition duration-700 hover:scale-105"
+              class="h-full w-full object-cover object-center contrast-105 transition duration-700 group-hover:scale-105"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+            <span aria-hidden="true" class="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center border border-white/20 bg-black/60 text-white opacity-80 backdrop-blur-md transition group-hover:opacity-100">
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6"/></svg>
+            </span>
             <div class="font-mono-tech absolute bottom-4 left-4 right-4 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-zinc-200">
               <span>[01] IN-STORE CURATION</span>
               <span>MITRA RAYA 2</span>
@@ -212,27 +215,33 @@
 
       <!-- Store Atmosphere Dual Editorial Strip -->
       <div class="mt-14 grid gap-5 sm:grid-cols-2">
-        <div class="reveal relative aspect-[16/10] overflow-hidden border border-white/15 bg-zinc-900">
+        <div onclick="openLightbox('assets/bag-detail.jpg', 'Property of Interlude — Worldwide Garment Est. 2023')" class="cursor-pointer group reveal relative aspect-[16/10] overflow-hidden border border-white/15 bg-zinc-900">
           <img
             src="assets/bag-detail.jpg"
             alt="Property of Interlude Worldwide Garment Est. 2023"
             loading="lazy"
-            class="h-full w-full object-cover object-[50%_55%] transition duration-700 hover:scale-105"
+            class="h-full w-full object-cover object-[50%_55%] transition duration-700 group-hover:scale-105"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+          <span aria-hidden="true" class="absolute right-3 top-3 flex h-7 w-7 items-center justify-center border border-white/20 bg-black/60 text-white opacity-80 backdrop-blur-md transition group-hover:opacity-100">
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6"/></svg>
+          </span>
           <div class="font-mono-tech absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-zinc-200">
             <span>WORLDWIDE GARMENT</span>
             <span>EST. 2023</span>
           </div>
         </div>
-        <div class="reveal reveal-delay-1 relative aspect-[16/10] overflow-hidden border border-white/15 bg-zinc-900">
+        <div onclick="openLightbox('assets/interior-wide.jpg', 'Flagship Space — Blok D-07 Batam')" class="cursor-pointer group reveal reveal-delay-1 relative aspect-[16/10] overflow-hidden border border-white/15 bg-zinc-900">
           <img
             src="assets/interior-wide.jpg"
             alt="Interlude Batam store interior"
             loading="lazy"
-            class="h-full w-full object-cover object-[50%_45%] transition duration-700 hover:scale-105"
+            class="h-full w-full object-cover object-[50%_45%] transition duration-700 group-hover:scale-105"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+          <span aria-hidden="true" class="absolute right-3 top-3 flex h-7 w-7 items-center justify-center border border-white/20 bg-black/60 text-white opacity-80 backdrop-blur-md transition group-hover:opacity-100">
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6"/></svg>
+          </span>
           <div class="font-mono-tech absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-zinc-200">
             <span>FLAGSHIP SPACE</span>
             <span>BLOK D-07</span>
@@ -262,11 +271,11 @@
       </div>
     </section>
 
-    <!-- 4. STORE LOCATION & LINKS -->
+    <!-- 4. STORE LOCATION, EMBEDDED GOOGLE MAP & LINKS -->
     <section id="visit-store" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
       <div class="reveal border border-white/15 bg-zinc-900/30 p-6 sm:p-10">
-        <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div class="lg:col-span-7">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div class="lg:col-span-6">
             <span class="font-mono-tech text-[11px] uppercase tracking-[0.25em] text-zinc-500">// 03. FLAGSHIP STORE</span>
             <h2 class="font-display mt-2 text-3xl font-bold uppercase tracking-tight text-white sm:text-5xl">
               Visit Interlude BTH
@@ -275,7 +284,7 @@
               Jl. Mitra Raya 2 No. 7 Blok D, Teluk Tering, Batam Kota, Kepulauan Riau.
             </p>
 
-            <div class="mt-7 grid gap-3 sm:grid-cols-2">
+            <div class="mt-6 grid gap-3 sm:grid-cols-2">
               <div class="border border-white/10 bg-black/50 p-4">
                 <span class="font-mono-tech block text-[10px] uppercase tracking-[0.2em] text-zinc-500">Weekdays</span>
                 <p class="mt-1 text-sm font-semibold text-white">13.30 – 21.00 WIB</p>
@@ -285,46 +294,61 @@
                 <p class="mt-1 text-sm font-semibold text-white">11.00 – 21.00 WIB</p>
               </div>
             </div>
+
+            <div class="font-mono-tech mt-6 flex flex-col gap-2.5 text-xs uppercase tracking-[0.16em]">
+              <a
+                id="home-wa-link"
+                href="https://wa.me/6281234567890"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex min-h-[48px] items-center justify-between bg-white px-5 py-3.5 font-semibold text-black transition hover:bg-zinc-200"
+              >
+                <span>WhatsApp Admin</span>
+                <span>→</span>
+              </a>
+              <div class="grid grid-cols-2 gap-2.5">
+                <a
+                  href="https://t.me/interludebatam"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex min-h-[46px] items-center justify-between border border-white/15 bg-black/40 px-4 py-3 text-white transition hover:border-white"
+                >
+                  <span>Telegram</span>
+                  <span>↗</span>
+                </a>
+                <a
+                  href="https://instagram.com/interlude.bth"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex min-h-[46px] items-center justify-between border border-white/15 bg-black/40 px-4 py-3 text-white transition hover:border-white"
+                >
+                  <span>Instagram</span>
+                  <span>↗</span>
+                </a>
+              </div>
+            </div>
           </div>
 
-          <div class="font-mono-tech flex flex-col gap-2.5 text-xs uppercase tracking-[0.16em] lg:col-span-5">
-            <a
-              id="home-wa-link"
-              href="https://wa.me/6281234567890"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex min-h-[48px] items-center justify-between bg-white px-5 py-3.5 font-semibold text-black transition hover:bg-zinc-200"
-            >
-              <span>WhatsApp Admin</span>
-              <span>→</span>
-            </a>
-            <a
-              href="https://t.me/interludebatam"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex min-h-[48px] items-center justify-between border border-white/15 bg-black/40 px-5 py-3.5 text-white transition hover:border-white"
-            >
-              <span>Telegram (@interludebatam)</span>
-              <span>↗</span>
-            </a>
-            <a
-              href="https://instagram.com/interlude.bth"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex min-h-[48px] items-center justify-between border border-white/15 bg-black/40 px-5 py-3.5 text-white transition hover:border-white"
-            >
-              <span>Instagram (@interlude.bth)</span>
-              <span>↗</span>
-            </a>
-            <a
-              href="https://maps.google.com/?q=Jl.+Mitra+Raya+2+No.+7+Batam"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex min-h-[48px] items-center justify-between border border-white/15 bg-black/40 px-5 py-3.5 text-white transition hover:border-white"
-            >
-              <span>Google Maps</span>
-              <span>↗</span>
-            </a>
+          <!-- Embedded Google Map Pinpoint -->
+          <div class="lg:col-span-6">
+            <div class="relative overflow-hidden border border-white/15 bg-zinc-950">
+              <iframe
+                title="Interlude Batam Store Location"
+                src="https://maps.google.com/maps?q=Interlude%20Batam%20Jl.%20Mitra%20Raya%202%20No.%207%20Batam&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="h-[320px] w-full sm:h-[360px] border-0 grayscale-[25%] contrast-[1.08] invert-[92%] hue-rotate-180"
+              ></iframe>
+              <a
+                href="https://maps.google.com/?q=Interlude+Batam+Jl.+Mitra+Raya+2+No.+7+Batam"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono-tech flex items-center justify-between border-t border-white/15 bg-black/80 px-4 py-3 text-[11px] uppercase tracking-[0.18em] text-zinc-200 transition hover:bg-white hover:text-black"
+              >
+                <span>Open In Google Maps</span>
+                <span>↗</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -390,6 +414,15 @@
     <div class="relative w-full max-w-md border border-white/20 bg-zinc-950 overflow-hidden">
       <button onclick="closeModal()" aria-label="Close" class="cursor-pointer absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center bg-black/80 text-white border border-white/20 hover:bg-white hover:text-black">✕</button>
       <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== IMAGE ZOOM LIGHTBOX ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/92 p-4 backdrop-blur-md">
+    <button onclick="closeLightbox()" aria-label="Close zoomed image" class="cursor-pointer fixed right-4 top-4 z-10 flex h-10 w-10 items-center justify-center border border-white/25 bg-black/80 text-sm text-white transition hover:bg-white hover:text-black">✕</button>
+    <div class="flex max-h-[90vh] max-w-4xl flex-col items-center">
+      <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" class="max-h-[82vh] w-auto max-w-full border border-white/15 object-contain shadow-2xl" />
+      <p id="lightbox-caption" class="font-mono-tech mt-3 text-center text-[11px] uppercase tracking-[0.2em] text-zinc-400"></p>
     </div>
   </div>
 
@@ -538,7 +571,7 @@
     );
     document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-    function showView(view) {
+    function showView(view, anchor) {
       state.view = view;
       const homeEl = document.getElementById("view-home");
       const catEl = document.getElementById("view-catalog");
@@ -551,6 +584,13 @@
         catEl.classList.add("hidden");
         homeLink.className = "cursor-pointer text-white transition";
         catLink.className = "cursor-pointer flex items-center gap-2 text-zinc-400 transition hover:text-white";
+        if (anchor) {
+          const target = document.querySelector(anchor);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth" });
+            return;
+          }
+        }
         if (window.scrollY <= 40) nav.classList.remove("bg-[#080809]/90", "backdrop-blur-md", "border-b", "border-white/10");
       } else {
         homeEl.classList.add("hidden");
@@ -561,6 +601,31 @@
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+    function openLightbox(src, caption) {
+      if (!src) return;
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox-img").alt = caption || "Zoomed image";
+      document.getElementById("lightbox-caption").textContent = caption || "";
+      const lb = document.getElementById("lightbox-modal");
+      lb.classList.remove("hidden");
+      lb.classList.add("flex");
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById("lightbox-modal");
+      lb.classList.add("hidden");
+      lb.classList.remove("flex");
+    }
+    document.getElementById("lightbox-modal").addEventListener("click", e => {
+      if (e.target.id === "lightbox-modal") closeLightbox();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeLightbox();
+        closeModal();
+      }
+    });
 
     function updateOpenStatus() {
       const dot = document.getElementById("open-status-dot");
@@ -656,8 +721,9 @@
             imgs.length > 0
               ? `<div class="no-scrollbar flex snap-x snap-mandatory overflow-x-auto bg-zinc-900">
                   ${imgs.map((img, i) => `
-                    <div class="relative aspect-square w-full shrink-0 snap-center">
+                    <div onclick="openLightbox('${img}', '${p.name.replace(/'/g, "\\'")}')" class="cursor-pointer relative aspect-square w-full shrink-0 snap-center">
                       <img src="${img}" alt="${p.name.replace(/"/g, "&quot;")}" referrerpolicy="no-referrer" class="h-full w-full object-cover" />
+                      <span class="font-mono-tech absolute bottom-3 left-3 bg-black/75 px-2 py-0.5 text-[10px] text-zinc-200">Tap to zoom</span>
                       ${imgs.length > 1 ? `<span class="font-mono-tech absolute bottom-3 right-3 bg-black/75 px-2 py-0.5 text-[10px] text-white">${i + 1} / ${imgs.length}</span>` : ""}
                     </div>
                   `).join("")}
@@ -816,8 +882,8 @@
         }
         throw new Error("Empty");
       } catch {
-        dotCat.className = "h-2 w-2 rounded-full bg-sky-400";
-        labelCat.textContent = "Preview mode (Telegram sync active on Netlify)";
+        dotCat.className = "h-2 w-2 rounded-full bg-emerald-400";
+        labelCat.textContent = "Ready Stock • @interludebatam";
       }
     }
 
