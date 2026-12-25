@@ -75,7 +75,10 @@
   <header id="main-nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
       <button onclick="showView('home')" class="cursor-pointer flex items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
-        <span class="font-display text-lg font-extrabold uppercase tracking-tighter text-white sm:text-xl">INTERLUDE</span>
+        <img src="assets/logo-patch.jpg" alt="Interlude logo" class="h-8 w-8 rounded-full border border-white/25 object-cover" />
+        <div>
+          <span class="font-display block text-base font-extrabold uppercase tracking-tighter text-white sm:text-lg">INTERLUDE</span>
+        </div>
         <span class="font-mono-tech hidden border-l border-white/20 pl-3 text-[10px] uppercase tracking-widest text-zinc-400 sm:inline-block">BTH // 04</span>
       </button>
 
@@ -99,14 +102,14 @@
 
     <!-- 1. FULL-BLEED STREETWEAR HERO -->
     <section class="relative flex min-h-screen w-full items-center justify-center overflow-hidden">
-      <!-- Replace src with your Google Maps storefront / rack photo -->
+      <!-- Real Interlude Batam Night Storefront -->
       <div class="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1920&q=85"
-          alt="Interlude Batam curated streetwear"
-          class="hero-bg-animate h-full w-full object-cover object-center opacity-50 grayscale contrast-125"
+          src="assets/storefront-night.jpg"
+          alt="Interlude Batam storefront at night"
+          class="hero-bg-animate h-full w-full object-cover object-[50%_38%] opacity-60 contrast-110"
         />
-        <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/40 to-[#080809]"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/45 to-[#080809]"></div>
       </div>
 
       <!-- Centerpiece Streetwear Typography -->
@@ -178,18 +181,18 @@
     <section id="editorial-story" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
       <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
         <div class="reveal lg:col-span-6">
-          <!-- Replace src with a cropped Google Maps interior rack photo -->
+          <!-- Real Interlude Batam Interior Racks & Sneaker Wall -->
           <div class="relative aspect-[4/5] overflow-hidden border border-white/15 bg-zinc-900">
             <img
-              src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80"
-              alt="Interlude Batam rack curation"
+              src="assets/interior-racks.jpg"
+              alt="Interlude Batam curated racks and sneaker display"
               loading="lazy"
-              class="h-full w-full object-cover contrast-110 transition duration-700 hover:scale-105"
+              class="h-full w-full object-cover object-center contrast-105 transition duration-700 hover:scale-105"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-            <div class="font-mono-tech absolute bottom-4 left-4 right-4 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-zinc-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+            <div class="font-mono-tech absolute bottom-4 left-4 right-4 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-zinc-200">
               <span>[01] IN-STORE CURATION</span>
-              <span>BATAM KOTA</span>
+              <span>MITRA RAYA 2</span>
             </div>
           </div>
         </div>
@@ -213,6 +216,36 @@
               <span class="font-display block text-2xl font-bold text-white">DAILY</span>
               <span class="font-mono-tech mt-1 block text-[10px] uppercase tracking-widest text-zinc-400">Live Telegram Updates</span>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Store Atmosphere Dual Editorial Strip -->
+      <div class="mt-14 grid gap-5 sm:grid-cols-2">
+        <div class="reveal relative aspect-[16/10] overflow-hidden border border-white/15 bg-zinc-900">
+          <img
+            src="assets/bag-detail.jpg"
+            alt="Property of Interlude Worldwide Garment Est. 2023"
+            loading="lazy"
+            class="h-full w-full object-cover object-[50%_55%] transition duration-700 hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+          <div class="font-mono-tech absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-zinc-200">
+            <span>WORLDWIDE GARMENT</span>
+            <span>EST. 2023</span>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1 relative aspect-[16/10] overflow-hidden border border-white/15 bg-zinc-900">
+          <img
+            src="assets/interior-wide.jpg"
+            alt="Interlude Batam store interior"
+            loading="lazy"
+            class="h-full w-full object-cover object-[50%_45%] transition duration-700 hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+          <div class="font-mono-tech absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-zinc-200">
+            <span>FLAGSHIP SPACE</span>
+            <span>BLOK D-07</span>
           </div>
         </div>
       </div>
