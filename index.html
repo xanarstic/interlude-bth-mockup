@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>INTERLUDE BTH — Curated Streetwear &amp; Top Tier Mirror, Batam</title>
+  <title>INTERLUDE BTH — Property of Easy Cop • Batam</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --ease-street: cubic-bezier(0.16, 1, 0.3, 1);
@@ -20,7 +20,7 @@
       overflow-x: hidden;
     }
     .font-display {
-      font-family: 'Syne', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
     }
     .font-mono-tech {
       font-family: 'JetBrains Mono', monospace;
@@ -28,16 +28,14 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Hero slow editorial zoom */
     @keyframes heroDrift {
-      0% { transform: scale(1) translateY(0); }
-      100% { transform: scale(1.06) translateY(-1%); }
+      0% { transform: scale(1.02); }
+      100% { transform: scale(1.08); }
     }
     .hero-bg-animate {
       animation: heroDrift 18s var(--ease-street) infinite alternate;
     }
 
-    /* Infinite marquee strip */
     @keyframes marquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -45,13 +43,12 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marquee 26s linear infinite;
+      animation: marquee 28s linear infinite;
     }
 
-    /* Scroll reveal animations */
     .reveal {
       opacity: 0;
-      transform: translateY(32px);
+      transform: translateY(28px);
       transition: opacity 0.75s var(--ease-street), transform 0.75s var(--ease-street);
       will-change: opacity, transform;
     }
@@ -76,9 +73,7 @@
     <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
       <button onclick="showView('home')" class="cursor-pointer flex items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
         <img src="assets/logo-patch.jpg" alt="Interlude logo" class="h-8 w-8 rounded-full border border-white/25 object-cover" />
-        <div>
-          <span class="font-display block text-base font-extrabold uppercase tracking-tighter text-white sm:text-lg">INTERLUDE</span>
-        </div>
+        <span class="font-display text-base font-bold uppercase tracking-tight text-white sm:text-lg">INTERLUDE</span>
         <span class="font-mono-tech hidden border-l border-white/20 pl-3 text-[10px] uppercase tracking-widest text-zinc-400 sm:inline-block">BTH // 04</span>
       </button>
 
@@ -102,33 +97,34 @@
 
     <!-- 1. FULL-BLEED STREETWEAR HERO -->
     <section class="relative flex min-h-screen w-full items-center justify-center overflow-hidden">
-      <!-- Real Interlude Batam Night Storefront -->
       <div class="absolute inset-0 z-0">
         <img
           src="assets/storefront-night.jpg"
           alt="Interlude Batam storefront at night"
-          class="hero-bg-animate h-full w-full object-cover object-[50%_38%] opacity-60 contrast-110"
+          class="hero-bg-animate h-full w-full object-cover object-[50%_38%] opacity-45"
         />
-        <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/45 to-[#080809]"></div>
+        <!-- Deep radial & vertical vignette so center text stays crisp -->
+        <div class="absolute inset-0 bg-black/55"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-transparent to-[#080809]"></div>
       </div>
 
       <!-- Centerpiece Streetwear Typography -->
-      <div class="relative z-10 mx-auto max-w-4xl px-5 text-center">
-        <div class="reveal is-visible inline-flex items-center gap-2.5 border border-white/20 bg-black/50 px-3.5 py-1.5 backdrop-blur-md">
+      <div class="relative z-10 mx-auto max-w-3xl px-6 text-center">
+        <div class="reveal is-visible inline-flex items-center gap-2.5 border border-white/20 bg-black/60 px-3.5 py-1.5 backdrop-blur-md">
           <span id="open-status-dot" class="h-1.5 w-1.5 rounded-full bg-zinc-400"></span>
-          <span id="open-status-text" class="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-zinc-200">BATAM • TOP TIER MIRROR</span>
+          <span id="open-status-text" class="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-zinc-200">BATAM • EST. 2023</span>
         </div>
 
-        <h1 class="reveal reveal-delay-1 is-visible font-display mt-6 text-5xl font-extrabold uppercase leading-[0.95] tracking-tighter text-white sm:text-7xl md:text-8xl">
-          CURATED<br />
-          <span class="text-zinc-400">STREETWEAR.</span>
+        <h1 class="reveal reveal-delay-1 is-visible font-display mt-6 text-5xl font-bold uppercase leading-[0.98] tracking-tight text-white sm:text-7xl">
+          PROPERTY OF<br />
+          <span class="text-zinc-400">EASY COP.</span>
         </h1>
 
-        <p class="reveal reveal-delay-2 is-visible font-mono-tech mx-auto mt-5 max-w-lg text-[11px] uppercase tracking-[0.18em] text-zinc-300 sm:text-xs">
-          Property of Easy Cop • Ready Stock in Batam • Live Telegram Drops
+        <p class="reveal reveal-delay-2 is-visible mx-auto mt-5 max-w-md text-xs leading-relaxed text-zinc-300 sm:text-sm">
+          Curated streetwear &amp; archive pieces in Batam. Walk in daily at Mitra Raya 2 or browse live stock drops.
         </p>
 
-        <div class="reveal reveal-delay-3 is-visible mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div class="reveal reveal-delay-3 is-visible mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <button
             onclick="showView('catalog')"
             class="cursor-pointer group inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-3 bg-white px-8 py-3.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.18em] text-black transition hover:bg-zinc-200"
@@ -141,16 +137,15 @@
             href="https://t.me/interludebatam"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 border border-white/25 bg-black/40 px-7 py-3.5 font-mono-tech text-xs uppercase tracking-[0.18em] text-white backdrop-blur-md transition hover:border-white hover:bg-white/10"
+            class="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 border border-white/25 bg-black/50 px-7 py-3.5 font-mono-tech text-xs uppercase tracking-[0.18em] text-white backdrop-blur-md transition hover:border-white hover:bg-white/10"
           >
             <span>Telegram Channel ↗</span>
           </a>
         </div>
       </div>
 
-      <!-- Bottom Corner Coordinates & Scroll -->
       <div class="font-mono-tech absolute bottom-6 inset-x-6 z-10 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-zinc-500">
-        <span class="hidden sm:inline">1.1301° N, 104.0529° E // BATAM</span>
+        <span class="hidden sm:inline">MITRA RAYA 2 // BATAM</span>
         <a href="#editorial-story" class="mx-auto sm:mx-0 flex items-center gap-2 text-zinc-300 hover:text-white transition">
           <span>Scroll Down</span>
           <span>↓</span>
@@ -159,21 +154,19 @@
       </div>
     </section>
 
-    <!-- MARQUEE TICKER -->
+    <!-- CLEAN BRAND MARQUEE -->
     <div class="overflow-hidden border-y border-white/10 bg-zinc-950 py-3">
       <div class="marquee-track font-mono-tech text-[11px] uppercase tracking-[0.25em] text-zinc-400">
-        <span class="mx-6">INTERLUDE BTH</span> •
-        <span class="mx-6 text-white">TOP TIER MIRROR</span> •
-        <span class="mx-6">READY STOCK BATAM</span> •
-        <span class="mx-6">MITRA RAYA 2</span> •
-        <span class="mx-6 text-white">NO PRE-ORDER</span> •
-        <span class="mx-6">LIVE TELEGRAM SYNC</span> •
-        <span class="mx-6">INTERLUDE BTH</span> •
-        <span class="mx-6 text-white">TOP TIER MIRROR</span> •
-        <span class="mx-6">READY STOCK BATAM</span> •
-        <span class="mx-6">MITRA RAYA 2</span> •
-        <span class="mx-6 text-white">NO PRE-ORDER</span> •
-        <span class="mx-6">LIVE TELEGRAM SYNC</span> •
+        <span class="mx-6">INTERLUDE BATAM</span> •
+        <span class="mx-6 text-white">PROPERTY OF EASY COP</span> •
+        <span class="mx-6">WORLDWIDE GARMENT EST. 2023</span> •
+        <span class="mx-6">MITRA RAYA 2 BLOK D-07</span> •
+        <span class="mx-6 text-white">CURATED ARCHIVE</span> •
+        <span class="mx-6">INTERLUDE BATAM</span> •
+        <span class="mx-6 text-white">PROPERTY OF EASY COP</span> •
+        <span class="mx-6">WORLDWIDE GARMENT EST. 2023</span> •
+        <span class="mx-6">MITRA RAYA 2 BLOK D-07</span> •
+        <span class="mx-6 text-white">CURATED ARCHIVE</span> •
       </div>
     </div>
 
@@ -181,7 +174,6 @@
     <section id="editorial-story" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
       <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
         <div class="reveal lg:col-span-6">
-          <!-- Real Interlude Batam Interior Racks & Sneaker Wall -->
           <div class="relative aspect-[4/5] overflow-hidden border border-white/15 bg-zinc-900">
             <img
               src="assets/interior-racks.jpg"
@@ -198,13 +190,13 @@
         </div>
 
         <div class="reveal reveal-delay-1 lg:col-span-6">
-          <span class="font-mono-tech text-[11px] uppercase tracking-[0.25em] text-zinc-500">// 01. THE CONCEPT</span>
+          <span class="font-mono-tech text-[11px] uppercase tracking-[0.25em] text-zinc-500">// 01. THE SPACE</span>
           <h2 class="font-display mt-3 text-3xl font-bold uppercase leading-[1.05] tracking-tight text-white sm:text-5xl">
-            Hand-Picked Pieces.<br />
-            <span class="text-zinc-500">Zero Guessing.</span>
+            Curated Racks.<br />
+            <span class="text-zinc-500">Ready In Batam.</span>
           </h2>
           <p class="mt-5 max-w-lg text-sm leading-7 text-zinc-400 sm:text-base">
-            Forget waiting weeks on pre-orders or gambling on low-grade batches. Every hoodie, tee, and sneaker at Interlude BTH is curated in-store—heavyweight cotton, crisp prints, ready to try on today.
+            From Carhartt WIP headwear and vintage washes to Balenciaga, Chrome Hearts, and footwear—every piece on the rack is hand-picked and ready to try on in-store today.
           </p>
 
           <div class="mt-8 grid grid-cols-2 gap-4 border-t border-white/10 pt-7">
@@ -214,7 +206,7 @@
             </div>
             <div class="border border-white/10 bg-zinc-900/40 p-4">
               <span class="font-display block text-2xl font-bold text-white">DAILY</span>
-              <span class="font-mono-tech mt-1 block text-[10px] uppercase tracking-widest text-zinc-400">Live Telegram Updates</span>
+              <span class="font-mono-tech mt-1 block text-[10px] uppercase tracking-widest text-zinc-400">Open Everyday</span>
             </div>
           </div>
         </div>
@@ -268,13 +260,11 @@
           </button>
         </div>
 
-        <div id="home-lookbook-grid" class="mt-10 grid gap-5 sm:grid-cols-3">
-          <!-- Populated from Telegram or Fallback -->
-        </div>
+        <div id="home-lookbook-grid" class="mt-10 grid gap-5 sm:grid-cols-3"></div>
       </div>
     </section>
 
-    <!-- 4. STORE LOCATION & LINKS (LINKTREE REPLACEMENT) -->
+    <!-- 4. STORE LOCATION & LINKS -->
     <section id="visit-store" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
       <div class="reveal border border-white/15 bg-zinc-900/30 p-6 sm:p-10">
         <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
@@ -343,7 +333,7 @@
     </section>
 
     <footer class="font-mono-tech border-t border-white/10 py-8 text-center text-[10px] uppercase tracking-[0.25em] text-zinc-600">
-      <p>INTERLUDE BTH • PROPERTY OF EASY COP • CONCEPT PREVIEW</p>
+      <p>INTERLUDE BTH • PROPERTY OF EASY COP • WORLDWIDE GARMENT EST. 2023</p>
     </footer>
   </div>
 
@@ -351,12 +341,12 @@
   <main id="view-catalog" class="hidden mx-auto max-w-5xl px-4 pb-24 pt-24 sm:px-8">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <span class="font-mono-tech text-[11px] uppercase tracking-[0.25em] text-zinc-500">// LIVE INVENTORY</span>
+        <span class="font-mono-tech text-[11px] uppercase tracking-[0.25em] text-zinc-500">// READY IN STORE</span>
         <h1 class="font-display mt-1 text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">Ready Stock</h1>
       </div>
       <div class="font-mono-tech flex items-center gap-2 border border-white/15 bg-zinc-900/80 px-3.5 py-1.5 text-[11px] text-zinc-300">
         <span id="sync-dot-cat" class="h-2 w-2 rounded-full bg-sky-400 animate-pulse"></span>
-        <span id="sync-label-cat">Syncing @interludebatam...</span>
+        <span id="sync-label-cat">Loading @interludebatam...</span>
       </div>
     </div>
 
@@ -366,7 +356,7 @@
         <input
           id="search-input"
           type="text"
-          placeholder="Search item (Supreme, Chrome Hearts, Essentials, Dunk)..."
+          placeholder="Search SKU or item (Carhartt, Balenciaga, Harley, Jeans)..."
           class="w-full border border-white/15 bg-zinc-900/70 py-3 pl-10 pr-4 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-white"
         />
       </div>
@@ -384,7 +374,7 @@
 
     <div class="font-mono-tech mt-5 flex items-center justify-between text-[11px] uppercase tracking-wider text-zinc-500">
       <span id="result-count">Showing 0 items</span>
-      <span>Tap size → Order WA</span>
+      <span>Tap photo for gallery • Tap option → WA</span>
     </div>
 
     <section id="product-grid" class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3"></section>
@@ -397,76 +387,117 @@
     </div>
   </main>
 
+  <!-- ==================== PRODUCT GALLERY MODAL ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+    <div class="relative w-full max-w-md border border-white/20 bg-zinc-950 overflow-hidden">
+      <button onclick="closeModal()" aria-label="Close" class="cursor-pointer absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center bg-black/80 text-white border border-white/20 hover:bg-white hover:text-black">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
   <script>
     const WHATSAPP_NUMBER = "6281234567890";
     document.getElementById("home-wa-link").href = `https://wa.me/${WHATSAPP_NUMBER}`;
 
+    // Real-format fallback mirroring @interludebatam posts
     const FALLBACK_PRODUCTS = [
       {
-        id: "1",
-        name: "Supreme Box Logo Hoodie — Black",
-        category: "Hoodies",
-        price: "Rp 750.000",
+        id: "02149",
+        sku: "02149",
+        name: 'CAP CRHRTT WIP "BACKLEY" beige, nvy, camo, brwn',
+        category: "Headwear",
+        price: "Rp 582.000",
         status: "READY",
-        sizes: ["M", "L", "XL"],
-        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
-        postUrl: null
-      },
-      {
-        id: "2",
-        name: "Supreme Box Logo Hoodie — Ash Grey",
-        category: "Hoodies",
-        price: "Rp 750.000",
-        status: "READY",
-        sizes: ["M", "L"],
-        image: "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=800&q=80",
-        postUrl: null
-      },
-      {
-        id: "3",
-        name: "Air Jordan / Dunk Low Mirror Batch",
-        category: "Footwear",
-        price: "Rp 1.150.000",
-        status: "READY",
-        sizes: ["41", "42", "43"],
-        image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80",
-        postUrl: null
-      },
-      {
-        id: "4",
-        name: "A Bathing Ape Camo Noren Curtain",
-        category: "Accessories",
-        price: "Rp 290.000",
-        status: "SALE",
-        sizes: ["ONE SIZE"],
-        image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80",
-        postUrl: null
-      },
-      {
-        id: "5",
-        name: "Streetwear Keychain Pack",
-        category: "Accessories",
-        price: "Rp 85.000",
-        status: "READY",
-        sizes: ["ONE SIZE"],
+        options: [
+          { label: "beige (2pcs)", available: true },
+          { label: "nvy (2pcs)", available: true },
+          { label: "camo (2pcs)", available: true },
+          { label: "brwn (2pcs)", available: true }
+        ],
+        sizes: ["beige (2pcs)", "nvy (2pcs)", "camo (2pcs)", "brwn (2pcs)"],
         image: null,
-        postUrl: null
+        images: [],
+        postUrl: "https://t.me/interludebatam"
       },
       {
-        id: "6",
-        name: "Supreme Box Logo Hoodie — White",
-        category: "Hoodies",
-        price: "Rp 750.000",
-        status: "SOLD",
+        id: "02146",
+        sku: "02146",
+        name: 'BEANIE CRHRTT WIP "WATCHER" blue',
+        category: "Headwear",
+        price: "Rp 545.000",
+        status: "READY",
+        options: [{ label: "Ready (2pcs)", available: true }],
+        sizes: ["Ready (2pcs)"],
+        image: null,
+        images: [],
+        postUrl: "https://t.me/interludebatam"
+      },
+      {
+        id: "02156",
+        sku: "02156",
+        name: 'BUCKET HAT CRHRTT WIP "BLACK LOGO" pinkcm, grncm',
+        category: "Headwear",
+        price: "Rp 545.000",
+        status: "READY",
+        options: [
+          { label: "pinkcm (2pcs)", available: true },
+          { label: "grncm (2pcs)", available: true }
+        ],
+        sizes: ["pinkcm (2pcs)", "grncm (2pcs)"],
+        image: null,
+        images: [],
+        postUrl: "https://t.me/interludebatam"
+      },
+      {
+        id: "12118",
+        sku: "12118",
+        name: 'LONGSLEEVE BLCGA X "NBA OVERSIZED" wht',
+        category: "Tops",
+        price: "Rp 1.099.000",
+        status: "READY",
+        options: [
+          { label: "S", available: false },
+          { label: "M", available: true }
+        ],
+        sizes: ["M"],
+        image: null,
+        images: [],
+        postUrl: "https://t.me/interludebatam"
+      },
+      {
+        id: "11768",
+        sku: "11768",
+        name: 'TEE VNTG HARLEY DVDSN "BLUE FLAMES" blck',
+        category: "Tops",
+        price: "Rp 580.000",
+        status: "READY",
+        options: [
+          { label: "L (2pcs)", available: true },
+          { label: "XL (1pc)", available: true }
+        ],
+        sizes: ["L (2pcs)", "XL (1pc)"],
+        image: null,
+        images: [],
+        postUrl: "https://t.me/interludebatam"
+      },
+      {
+        id: "03256",
+        sku: "03256",
+        name: 'JEANS TCC "SPIDER WEB" blue',
+        category: "Bottoms",
+        price: "Rp 1.430.000",
+        status: "READY",
+        options: [{ label: "L", available: true }],
         sizes: ["L"],
         image: null,
-        postUrl: null
+        images: [],
+        postUrl: "https://t.me/interludebatam"
       }
     ];
 
     let PRODUCTS = [...FALLBACK_PRODUCTS];
-    let CATEGORIES = ["All", "Hoodies", "Footwear", "Accessories"];
-    let SIZES = ["All", "M", "L", "XL", "41", "42", "43", "ONE SIZE"];
+    let CATEGORIES = ["All", "Headwear", "Tops", "Bottoms"];
+    let SIZES = ["All", "S", "M", "L", "XL"];
 
     let state = {
       view: "home",
@@ -480,7 +511,8 @@
     function syncSelectedSizes() {
       PRODUCTS.forEach(p => {
         if (!state.selectedSizes[p.id]) {
-          state.selectedSizes[p.id] = (p.sizes && p.sizes[0]) || "ASK SIZE";
+          const firstAvail = (p.options || []).find(o => o.available);
+          state.selectedSizes[p.id] = firstAvail ? firstAvail.label : (p.sizes && p.sizes[0]) || "Ask Admin";
         }
       });
     }
@@ -548,7 +580,7 @@
         text.textContent = "BATAM STORE • OPEN NOW";
       } else {
         dot.className = "h-1.5 w-1.5 rounded-full bg-zinc-400";
-        text.textContent = "BATAM • TOP TIER MIRROR";
+        text.textContent = "BATAM • EST. 2023";
       }
     }
 
@@ -562,12 +594,12 @@
             ${
               p.image
                 ? `<img src="${p.image}" alt="${p.name.replace(/"/g, "&quot;")}" loading="lazy" referrerpolicy="no-referrer" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />`
-                : `<div class="font-mono-tech flex h-full w-full items-center justify-center bg-zinc-900 text-xs uppercase tracking-widest text-zinc-600">${p.category}</div>`
+                : `<div class="font-mono-tech flex h-full w-full flex-col items-center justify-center bg-zinc-900 p-4 text-center text-xs uppercase tracking-widest text-zinc-500"><span>${p.sku || p.category}</span></div>`
             }
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
             <div class="absolute bottom-4 left-4 right-4">
-              <span class="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-zinc-400">${p.category}</span>
-              <h3 class="mt-1 line-clamp-1 font-display text-base font-bold uppercase tracking-tight text-white">${p.name}</h3>
+              <span class="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-zinc-400">${p.sku ? `#${p.sku} • ` : ""}${p.category}</span>
+              <h3 class="mt-1 line-clamp-1 font-display text-sm font-bold uppercase tracking-tight text-white">${p.name}</h3>
               <p class="font-mono-tech mt-1 text-xs text-zinc-300">${p.price}</p>
             </div>
           </div>
@@ -579,9 +611,10 @@
     }
 
     function buildWhatsAppLink(product) {
-      const chosenSize = state.selectedSizes[product.id] || product.sizes[0];
+      const chosen = state.selectedSizes[product.id] || "Ask Admin";
+      const skuLine = product.sku ? `\n• SKU: ${product.sku}` : "";
       const refLine = product.postUrl ? `\n• Ref: ${product.postUrl}` : "";
-      const text = `Halo min Interlude BTH, mau tanya/order item ini:\n\n• Item: ${product.name}\n• Size: ${chosenSize}\n• Harga: ${product.price}${refLine}\n\nApakah masih ready?`;
+      const text = `Halo min Interlude BTH, mau tanya/order item ini:${skuLine}\n• Item: ${product.name}\n• Varian/Size: ${chosen}\n• Harga: ${product.price}${refLine}\n\nApakah masih ready?`;
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
     }
 
@@ -596,7 +629,7 @@
       }).join("");
 
       document.getElementById("size-filters").innerHTML =
-        `<span class="font-mono-tech mr-1 text-[10px] uppercase text-zinc-500">Size:</span>` +
+        `<span class="font-mono-tech mr-1 text-[10px] uppercase text-zinc-500">Filter:</span>` +
         SIZES.map(sz => {
           const active = state.size === sz;
           return `<button onclick="setSizeFilter('${sz}')" class="cursor-pointer font-mono-tech shrink-0 px-2.5 py-1 text-[11px] transition ${
@@ -612,6 +645,54 @@
       renderProducts();
     }
 
+    function openModal(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+      const modal = document.getElementById("product-modal");
+      const body = document.getElementById("modal-body");
+      const imgs = (p.images && p.images.length > 0) ? p.images : (p.image ? [p.image] : []);
+
+      body.innerHTML = `
+        <div class="max-h-[85vh] overflow-y-auto">
+          ${
+            imgs.length > 0
+              ? `<div class="no-scrollbar flex snap-x snap-mandatory overflow-x-auto bg-zinc-900">
+                  ${imgs.map((img, i) => `
+                    <div class="relative aspect-square w-full shrink-0 snap-center">
+                      <img src="${img}" alt="${p.name.replace(/"/g, "&quot;")}" referrerpolicy="no-referrer" class="h-full w-full object-cover" />
+                      ${imgs.length > 1 ? `<span class="font-mono-tech absolute bottom-3 right-3 bg-black/75 px-2 py-0.5 text-[10px] text-white">${i + 1} / ${imgs.length}</span>` : ""}
+                    </div>
+                  `).join("")}
+                </div>`
+              : `<div class="font-mono-tech flex aspect-video items-center justify-center bg-zinc-900 text-xs uppercase text-zinc-500">${p.category}</div>`
+          }
+          <div class="p-5">
+            ${p.sku ? `<span class="font-mono-tech text-[10px] uppercase tracking-widest text-zinc-500">SKU #${p.sku}</span>` : ""}
+            <h3 class="mt-1 font-display text-lg font-bold uppercase text-white">${p.name}</h3>
+            <p class="font-mono-tech mt-1 text-base font-semibold text-white">${p.price}</p>
+            ${p.caption ? `<p class="mt-3 whitespace-pre-line border-t border-white/10 pt-3 font-mono-tech text-[11px] leading-relaxed text-zinc-400">${p.caption}</p>` : ""}
+            <div class="mt-4 flex gap-2">
+              <a href="${buildWhatsAppLink(p)}" target="_blank" rel="noopener noreferrer" class="font-mono-tech flex-1 bg-white py-3 text-center text-xs font-semibold uppercase tracking-wider text-black hover:bg-zinc-200">
+                Order via WA →
+              </a>
+              ${p.postUrl ? `<a href="${p.postUrl}" target="_blank" rel="noopener noreferrer" class="font-mono-tech border border-white/20 px-4 py-3 text-xs uppercase text-white hover:border-white">TG ↗</a>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("product-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+    document.getElementById("product-modal").addEventListener("click", e => {
+      if (e.target.id === "product-modal") closeModal();
+    });
+
     function renderProducts() {
       const grid = document.getElementById("product-grid");
       const empty = document.getElementById("empty-state");
@@ -620,10 +701,17 @@
       const filtered = PRODUCTS.filter(p => {
         if (state.hideSold && p.status === "SOLD") return false;
         if (state.category !== "All" && p.category !== state.category) return false;
-        if (state.size !== "All" && !p.sizes.includes(state.size)) return false;
+        if (state.size !== "All") {
+          const hay = (p.sizes || []).join(" ").toUpperCase();
+          if (!hay.includes(state.size.toUpperCase())) return false;
+        }
         if (state.search.trim()) {
           const q = state.search.toLowerCase();
-          return p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+          return (
+            p.name.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q) ||
+            (p.sku && p.sku.toLowerCase().includes(q))
+          );
         }
         return true;
       });
@@ -641,37 +729,43 @@
         const isSold = p.status === "SOLD";
         const isSale = p.status === "SALE";
         const chosenSize = state.selectedSizes[p.id];
+        const opts = p.options || (p.sizes || []).map(s => ({ label: s, available: true }));
+        const photoCount = p.images ? p.images.length : 0;
 
         return `
           <article class="flex flex-col justify-between border border-white/15 bg-zinc-900/40 transition hover:border-white/35 ${isSold ? "opacity-55" : ""}">
-            <div class="relative aspect-square w-full overflow-hidden bg-zinc-900">
+            <div onclick="openModal('${p.id}')" class="cursor-pointer relative aspect-square w-full overflow-hidden bg-zinc-900">
               ${
                 p.image
                   ? `<img src="${p.image}" alt="${p.name.replace(/"/g, "&quot;")}" loading="lazy" referrerpolicy="no-referrer" class="h-full w-full object-cover transition duration-500 hover:scale-105" />`
-                  : `<div class="font-mono-tech flex h-full w-full items-center justify-center bg-zinc-900 text-[10px] uppercase tracking-widest text-zinc-600">${p.category}</div>`
+                  : `<div class="font-mono-tech flex h-full w-full flex-col items-center justify-center bg-zinc-900 text-[10px] uppercase tracking-widest text-zinc-600"><span>${p.sku || p.category}</span></div>`
               }
               <div class="absolute inset-x-0 top-0 flex items-start justify-between p-2.5">
                 <span class="font-mono-tech border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider backdrop-blur-md ${
                   isSold
-                    ? "border-zinc-700 bg-black/70 text-zinc-400"
+                    ? "border-zinc-700 bg-black/75 text-zinc-400"
                     : isSale
-                    ? "border-amber-400/50 bg-black/70 text-amber-300"
-                    : "border-white/25 bg-black/60 text-white"
+                    ? "border-amber-400/50 bg-black/75 text-amber-300"
+                    : "border-white/25 bg-black/65 text-white"
                 }">${p.status}</span>
-                ${p.postUrl ? `<a href="${p.postUrl}" target="_blank" rel="noopener noreferrer" class="font-mono-tech bg-black/70 px-2 py-0.5 text-[9px] text-sky-300 backdrop-blur-md hover:bg-black">TG ↗</a>` : ""}
+                ${photoCount > 1 ? `<span class="font-mono-tech bg-black/75 px-2 py-0.5 text-[9px] text-white backdrop-blur-md">1/${photoCount}</span>` : ""}
               </div>
+              ${p.sku ? `<span class="font-mono-tech absolute bottom-2 left-2 bg-black/75 px-1.5 py-0.5 text-[9px] text-zinc-300">#${p.sku}</span>` : ""}
             </div>
 
             <div class="flex flex-1 flex-col justify-between p-3.5">
               <div>
-                <h3 class="line-clamp-2 text-xs font-semibold leading-snug text-zinc-100">${p.name}</h3>
+                <h3 onclick="openModal('${p.id}')" class="cursor-pointer line-clamp-2 text-xs font-semibold leading-snug text-zinc-100 hover:underline">${p.name}</h3>
                 <p class="font-mono-tech mt-1 text-sm font-semibold text-white">${p.price}</p>
                 <div class="mt-2.5 flex flex-wrap gap-1">
-                  ${p.sizes.map(sz => {
-                    const active = chosenSize === sz && !isSold;
-                    return `<button type="button" ${isSold ? "disabled" : ""} onclick="selectProductSize('${p.id}', '${sz}')" class="cursor-pointer font-mono-tech px-2 py-0.5 text-[10px] transition ${
+                  ${opts.map(opt => {
+                    const active = chosenSize === opt.label && opt.available && !isSold;
+                    if (!opt.available) {
+                      return `<span class="font-mono-tech border border-white/5 bg-black/30 px-2 py-0.5 text-[10px] text-zinc-600 line-through">${opt.label}</span>`;
+                    }
+                    return `<button type="button" ${isSold ? "disabled" : ""} onclick="selectProductSize('${p.id}', '${opt.label.replace(/'/g, "\\'")}')" class="cursor-pointer font-mono-tech px-2 py-0.5 text-[10px] transition ${
                       active ? "bg-white text-black font-semibold" : "border border-white/15 bg-black/40 text-zinc-400 hover:border-white/40"
-                    }">${sz}</button>`;
+                    }">${opt.label}</button>`;
                   }).join("")}
                 </div>
               </div>
@@ -711,12 +805,11 @@
         if (Array.isArray(data.items) && data.items.length > 0) {
           PRODUCTS = data.items;
           CATEGORIES = ["All", ...new Set(PRODUCTS.map(p => p.category))];
-          SIZES = ["All", ...new Set(PRODUCTS.flatMap(p => p.sizes || []))].slice(0, 10);
           state.selectedSizes = {};
           syncSelectedSizes();
 
           dotCat.className = "h-2 w-2 rounded-full bg-emerald-400";
-          labelCat.textContent = `Live from @interludebatam (${data.items.length} posts)`;
+          labelCat.textContent = `Live from @interludebatam (${data.items.length} items)`;
 
           renderHomeLookbook();
           renderFilters();
